@@ -20,6 +20,7 @@ import {
   OverviewField,
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
+import {s3Storage} from "@payloadcms/storage-s3";
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -76,13 +77,13 @@ export const Pages: CollectionConfig<'pages'> = {
               name: 'layout',
               type: 'blocks',
               blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
-              required: true,
+              required: false,
               admin: {
                 initCollapsed: true,
               },
             },
           ],
-          label: 'Content',
+          label: 'Contents',
         },
         {
           name: 'meta',
